@@ -5164,7 +5164,6 @@
 
     .line 158
     .line 159
-    move v1, v2
 
     .line 160
     :cond_3

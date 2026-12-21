@@ -1,7 +1,7 @@
 {
  "name": "이음",
  "apk": "ieum.apk",
- "tag": "code",
+ "tag": "name",
  "web": false,
  "webroot": "assets",
  "intro": [
