@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2D0QYDq9gbXChqeFSJfXgey08BrAGANpbtYI43otzYA=' 'sha256-JWNUIKbhP4Rg9MHF8sGOVJPZbBOBdD+Ti2WTNDUif48=' 'sha256-fJrrUCpjyfbsWyWQM23CmCHK0gkrcFx46vqHrYRF3DQ=' 'sha256-hWa5FqUWKOOkepV78hthyySF7JBpZQ0iEQ2UEaSHvQo=' 'sha256-zz7kqXl2CK4JNyQSkiHr0WY5t/7V6HeKd+G+W7oX4aY='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src https://api.github.com; worker-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2D0QYDq9gbXChqeFSJfXgey08BrAGANpbtYI43otzYA=' 'sha256-JWNUIKbhP4Rg9MHF8sGOVJPZbBOBdD+Ti2WTNDUif48=' 'sha256-Woril+L3M7idObFM+3PRKULRDceqAIaM5jnaN6bzRF8=' 'sha256-fJrrUCpjyfbsWyWQM23CmCHK0gkrcFx46vqHrYRF3DQ=' 'sha256-v6muf0v+GHNKzEIAL0JZTNxf2Ojc4vSGt0Co5dpy2E4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src https://api.github.com; worker-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.leave-ask{position:sticky;bottom:0;z-index:20;margin:12px 0 0;padding:14px;border-radius:14px;background:#1F2430;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.28)}.leave-ask p{margin:0 0 10px;font-size:15px;font-weight:600;line-height:1.4;color:#fff}.leave-row{display:flex;gap:8px}.leave-row button{flex:1;min-height:44px;border:0;border-radius:10px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:rgba(255,255,255,.14);color:#fff}.leave-row .la-save{background:#FFD24A;color:#1F2430}.leave-ask .la-never{display:block;width:100%;margin-top:8px;min-height:40px;border:0;background:none;color:rgba(255,255,255,.85);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}.leave-note{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;max-width:92vw;padding:10px 14px;border-radius:12px;background:#1F2430;color:#fff;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.28)}.leave-note button{min-height:36px;padding:0 10px;border:0;border-radius:8px;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 /* 버전 표시 — 모든 앱·게임 공통(크기·모양·색 같게, 12/13). 평소: 흰 알약 / 업데이트 필요: 연노랑 바탕+노란 테두리 */
@@ -12,7 +12,7 @@
 /* 버전 번호는 한 곳에서만: 앱(APK)은 폰이 알려 주는 실제 버전, 아니면 빌드할 때 적어 넣는 번호 */
 window.IEUM_VER = function () {
   try { var v = window.Ieum && window.Ieum.version(); if (v && /^\d+(\.\d+)*$/.test(v)) return v; } catch (e) { /* 미리보기 */ }
-  var b = '1.43';
+  var b = '2.0.0';
   return /^\d+(\.\d+)*$/.test(b) ? b : '1.0';
 };
 </script>
@@ -2379,7 +2379,7 @@ window.APP_INFO.version=function(){return window.IEUM_VER()};
   if (!C || window.AppInfo) return;
   var KEY = 'appinfo.' + C.repo;
   var YELLOW = '#F5B400';
-  var norm = function (v) { v = String(v == null ? '' : v).trim().replace(/^v/i, ''); return /^\d+$/.test(v) ? '1.' + v : v; };
+  var norm = function (v) { v = String(v == null ? '' : v).trim().replace(/^v/i, ''); var m = /^(?:1\.)?(\d+)$/.exec(v); if (m && (/^\d+$/.test(v) || +m[1] >= 10000)) { var n = +m[1]; /* 새 버전 번호(12/21): versionCode = 앞*10000 + 가운데*100 + 끝 */ return n >= 10000 ? Math.floor(n / 10000) + '.' + (Math.floor(n / 100) % 100) + '.' + (n % 100) : '1.' + n; } return v; };
   var cmp = function (a, b) {
     var x = norm(a).split('.').map(function (n) { return parseInt(n, 10) || 0; });
     var y = norm(b).split('.').map(function (n) { return parseInt(n, 10) || 0; });
