@@ -94,7 +94,7 @@ const T = {
     const k = await open({ h: 400 }); await k.page.fill('#txt', '키보드'); await k.page.press('#txt', 'Enter'); await w(k); ok('키보드 높이에서 결과', await k.page.evaluate(() => { const f = document.querySelector('#feed').getBoundingClientRect(), t = document.querySelector('.trans').getBoundingClientRect(); return t.top >= f.top - 1 && t.bottom <= f.bottom + 1; })); if (OUT) await k.shot(OUT + '/kb.png'); await end(k, '키보드');
   },
   async 새버전() {
-    const a = await open({ latest: 'v2.0.99' }); await w(a, 800); await a.page.evaluate(() => onNative({ type: 'latest', latest: '2099', current: '2011' })); await a.page.evaluate(() => AppInfo.open()); await w(a);
+    const a = await open({ latest: 'v2.0.99' }); await w(a, 800); await a.page.evaluate(() => onNative({ type: 'latest', latest: '2099', current: '2012' })); await a.page.evaluate(() => AppInfo.open()); await w(a);
     ok('새 버전 표시', /새 버전/.test(await a.page.evaluate(() => [...document.querySelectorAll('*')].map((e) => e.shadowRoot).filter(Boolean).map((r) => r.textContent).join(' ').replace(/새 버전 확인/g, '')))); await end(a, '새버전');
   },
 };

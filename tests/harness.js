@@ -21,7 +21,7 @@ async function open(o={}){
   const tr=(t,a,b)=>'['+b+'] '+t; // 가짜 번역: "[en] 원문"
   const log=(n,a)=>M.calls.push([n].concat([].slice.call(a)));
   window.Ieum={
-   version(){return M.ver||o.appver||'2.0.11'},country(){return o.country},
+   version(){return M.ver||o.appver||'2.0.12'},country(){return o.country},
    rates(){log('rates',arguments);send({type:'rates',rates:{USD:1400,JPY:9.3,VND:0.055,EUR:1550},date:'2026-12-30'})},
    translate(id,t,a,b){log('translate',arguments);res('translate',id,{text:tr(t,a,b)})},
    translateMany(id,j,a,b){log('translateMany',[id,'('+JSON.parse(j).length+')',a,b]);res('translateMany',id,{list:JSON.parse(j).map(t=>tr(t,a,b))})},
